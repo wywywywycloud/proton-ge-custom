@@ -1212,6 +1212,10 @@ apply_all_in_dir() {
     echo "WINE: -WAYLAND- winewayland: ask only once to restore a window that cant be maximized"
     apply_patch "../patches/wine-hotfixes/pending/winewayland-ask-only-once-to-restore-a-window-that-cant-be-maximized.patch"
 
+    # https://github.com/fitudao3788/wine-patches (softdenchi-fixes, split per DLL)
+    echo "WINE: -CUSTOM- SoftDenchi fixes (crypt32, imagehlp, msi)"
+    apply_all_in_dir "../patches/wine-hotfixes/softdenchi-fixes/"
+
     echo "WINE: RUN AUTOCONF TOOLS/MAKE_REQUESTS"
     autoreconf -f
     ./tools/make_requests
