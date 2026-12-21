@@ -1208,6 +1208,10 @@ apply_all_in_dir() {
     echo "WINE: -PENDING- win32u: hit-test layered windows against their surface alpha/color-key shape"
     apply_patch "../patches/wine-hotfixes/pending/win32u-hit-test-layered-window-surface-shape.patch"
 
+    # Wine-Wayland: borderless windows flickered while winewayland asked Hyprland to restore them on every configure (EVE Online clients, #1142)
+    echo "WINE: -WAYLAND- winewayland: ask only once to restore a window that cant be maximized"
+    apply_patch "../patches/wine-hotfixes/pending/winewayland-ask-only-once-to-restore-a-window-that-cant-be-maximized.patch"
+
     echo "WINE: RUN AUTOCONF TOOLS/MAKE_REQUESTS"
     autoreconf -f
     ./tools/make_requests
